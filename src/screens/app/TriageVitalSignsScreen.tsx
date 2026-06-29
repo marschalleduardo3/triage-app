@@ -101,8 +101,6 @@ export default function TriageVitalSignsScreen() {
       });
 
       navigation.navigate("LoadingAnalysis", { triageId });
-
-      navigation.navigate("LoadingAnalysis", { triageId });
     } catch (error) {
       const message =
         error instanceof Error

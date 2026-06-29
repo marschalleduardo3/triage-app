@@ -290,3 +290,27 @@ export async function listWaitingPatients(
 
   return patients;
 }
+
+export async function countTriagesToday(userId: number): Promise<number> {
+  const result = await db.getFirstAsync<{ total: number }>(
+    `SELECT COUNT(*) as total
+     FROM triages
+     WHERE userId = ?
+     AND date(createdAt) = date('now')`,
+    [userId],
+  );
+
+  return result?.total ?? 0;
+}
+
+export async function countWaitingPatients(userId: number): Promise<number> {
+  const result = await db.getFirstAsync<{ total: number }>(
+    `SELECT COUNT(*) as total
+     FROM triages
+     WHERE userId = ?
+     AND COALESCE(finalColor, aiSuggestedColor) IS NOT NULL`,
+    [userId],
+  );
+
+  return result?.total ?? 0;
+}

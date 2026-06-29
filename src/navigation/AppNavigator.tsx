@@ -20,6 +20,8 @@ import TriageChiefComplaintScreen from "../screens/app/TriageChiefComplaintScree
 import TriageSeveritySignsScreen from "../screens/app/TriageSeveritySignsScreen";
 import TriageVitalSignsScreen from "../screens/app/TriageVitalSignsScreen";
 import TriageDetailsScreen from "../screens/app/TriageDetailsScreen";
+import EditProfileScreen from "../screens/app/EditProfileScreen";
+import ShiftHistoryScreen from "../screens/app/ShiftHistoryScreen";
 
 const AuthStack = createStackNavigator<AuthStackParamList>();
 const AppStack = createStackNavigator<AppStackParamList>();
@@ -71,6 +73,8 @@ function AppNavigator() {
       />
       <AppStack.Screen name="History" component={HistoryScreen} />
       <AppStack.Screen name="TriageDetails" component={TriageDetailsScreen} />
+      <AppStack.Screen name="EditProfile" component={EditProfileScreen} />
+      <AppStack.Screen name="ShiftHistory" component={ShiftHistoryScreen} />
     </AppStack.Navigator>
   );
 }

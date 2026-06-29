@@ -57,6 +57,14 @@ export async function initDatabase(): Promise<void> {
       createdAt            TEXT    NOT NULL DEFAULT (datetime('now')),
       FOREIGN KEY (userId) REFERENCES users(id)
     );
+
+    CREATE TABLE IF NOT EXISTS shifts (
+  id        INTEGER PRIMARY KEY AUTOINCREMENT,
+  userId    INTEGER NOT NULL,
+  startedAt TEXT    NOT NULL DEFAULT (datetime('now')),
+  endedAt   TEXT,
+  FOREIGN KEY (userId) REFERENCES users(id)
+);
   `);
 
   await addColumnIfNotExists(

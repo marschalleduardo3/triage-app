@@ -33,6 +33,7 @@ export type TriageDraft = {
 
 export type AppStackParamList = {
   Home: undefined;
+  EditProfile: undefined;
 
   TriageIdentification: undefined;
   TriageChiefComplaint: { draft: TriageDraft };
@@ -45,4 +46,5 @@ export type AppStackParamList = {
 
   History: undefined;
   TriageDetails: { triageId: number };
+  ShiftHistory: undefined;
 };
